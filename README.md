@@ -19,10 +19,10 @@ python scripts/run_regression.py
 
 ```mermaid
 flowchart LR
-  A["条款 / 计划表 / 费率表"] --> B["Skill 按任务加载规则"]
-  B --> C[数据包与原文定位]
-  C --> D[结构与引用校验]
-  C --> E[业务复核]
+  A["产品资料"] --> B["按需读取"]
+  B --> C["数据与出处"]
+  C --> D["结构校验"]
+  C --> E["业务复核"]
 ```
 
 - [SKILL.md](SKILL.md)提供操作入口和参考路由。`references/` 按条款解析、免责清单和合同费率分工。
