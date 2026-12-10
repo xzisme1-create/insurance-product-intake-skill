@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1",
+  "package_id": null,
+  "product_id": null,
+  "version_id": null,
+  "supersedes_package_id": null,
+  "change_kind": "baseline",
+  "scope": null,
+  "records": {
+    "products": [],
+    "versions": [],
+    "sources": [],
+    "contracts": [],
+    "plans": [],
+    "plan_components": [],
+    "benefits": [],
+    "facts": [],
+    "evidence": [],
+    "rate_tables": [],
+    "rate_rows": [],
+    "plan_rates": []
+  }
+}

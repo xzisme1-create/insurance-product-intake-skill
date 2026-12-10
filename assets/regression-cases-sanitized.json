@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "id": "P01",
+      "layer": "structure",
+      "input": "原包",
+      "expected": "通过"
+    },
+    {
+      "id": "P02",
+      "layer": "structure",
+      "input": "附加险费率绑定到主险",
+      "expected": "rate binding belongs to another contract"
+    },
+    {
+      "id": "P03",
+      "layer": "structure",
+      "input": "空白费率填 0",
+      "expected": "blank/dash rate must not be converted into a price"
+    },
+    {
+      "id": "P04",
+      "layer": "structure",
+      "input": "证据引用不存在的来源",
+      "expected": "dangling source reference"
+    },
+    {
+      "id": "P05",
+      "layer": "structure",
+      "input": "重复记录 ID",
+      "expected": "duplicate ID in contracts"
+    },
+    {
+      "id": "P06",
+      "layer": "review",
+      "input": "左栏条款 1、2，右栏条款 3，页脚说明另列",
+      "expected": "按版面读 1、2、3，页脚单独定位"
+    },
+    {
+      "id": "P07",
+      "layer": "review",
+      "input": "第 1 组 1、2，第 2 组 1，定义另页",
+      "expected": "两个 1 分组保留，释义关联实际条款"
+    },
+    {
+      "id": "P08",
+      "layer": "review",
+      "input": "摘录只含主险概要，独立合同全文未取得",
+      "expected": "列明缺独立合同，避免从主险范围推断其是否保障"
+    },
+    {
+      "id": "P09",
+      "layer": "review",
+      "input": "样例主险 240 元/年，附加险 4 元/每千元，缺所选保额",
+      "expected": "保留两项原值，组合合计待补保额"
+    },
+    {
+      "id": "P10",
+      "layer": "review",
+      "input": "主险样例第 2、3 条",
+      "expected": "保留意外住院、指定机构、初次康复三个例外条件；医院按规则型登记"
+    }
+  ]
+}

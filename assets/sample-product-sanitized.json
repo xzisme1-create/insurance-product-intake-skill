@@ -1,0 +1,231 @@
+{
+  "schema_version": "0.1",
+  "package_id": "demo-a-first",
+  "product_id": "demo-a",
+  "version_id": "demo-a-2026",
+  "supersedes_package_id": null,
+  "change_kind": "baseline",
+  "scope": "虚构样例，标准计划及选中的独立门诊合同",
+  "records": {
+    "products": [
+      {
+        "id": "demo-a",
+        "name": "示例医疗 A",
+        "status": "candidate"
+      }
+    ],
+    "versions": [
+      {
+        "id": "demo-a-2026",
+        "product_id": "demo-a",
+        "version_label": "2026 版",
+        "status": "candidate"
+      }
+    ],
+    "sources": [
+      {
+        "id": "demo-source",
+        "version_id": "demo-a-2026",
+        "title": "示例医疗 A · 合成资料",
+        "representation_kind": "text",
+        "file": "sample-source.md"
+      }
+    ],
+    "contracts": [
+      {
+        "id": "main",
+        "version_id": "demo-a-2026",
+        "name": "主险 M",
+        "legal_role": "main",
+        "source_document_ids": [
+          "demo-source"
+        ]
+      },
+      {
+        "id": "outpatient",
+        "version_id": "demo-a-2026",
+        "name": "独立门诊合同 R",
+        "legal_role": "independent",
+        "source_document_ids": [
+          "demo-source"
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "version_id": "demo-a-2026",
+        "label": "标准计划",
+        "binding_summary": {
+          "bound_rate_table_ids": [
+            "main-table",
+            "outpatient-table"
+          ]
+        }
+      }
+    ],
+    "plan_components": [
+      {
+        "id": "standard-main",
+        "plan_id": "standard",
+        "contract_id": "main",
+        "selection": "required",
+        "required": true
+      },
+      {
+        "id": "standard-outpatient",
+        "plan_id": "standard",
+        "contract_id": "outpatient",
+        "selection": "optional",
+        "required": false,
+        "selected": true
+      }
+    ],
+    "benefits": [
+      {
+        "id": "inpatient",
+        "plan_component_id": "standard-main",
+        "display_label": "一般住院医疗",
+        "comparison_values": {
+          "limit": {
+            "value": "120000",
+            "unit": "元/年",
+            "status": "candidate"
+          }
+        },
+        "related_fact_ids": [
+          "exclusion",
+          "hospital-rule"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "exclusion",
+        "version_id": "demo-a-2026",
+        "field_key": "exclusion",
+        "value": "择期康复训练费用除外",
+        "limitations": [
+          "因意外住院后在指定机构进行的初次康复训练不受该项排除，仍核对责任范围"
+        ],
+        "scope": {
+          "contract_id": "main",
+          "plan_id": "standard"
+        },
+        "status": "candidate"
+      },
+      {
+        "id": "hospital-rule",
+        "version_id": "demo-a-2026",
+        "field_key": "hospital_scope",
+        "value": {
+          "list_type": "rule_based",
+          "criteria": [
+            "二级及以上",
+            "经认可",
+            "公立医院普通部"
+          ]
+        },
+        "scope": {
+          "contract_id": "main",
+          "plan_id": "standard"
+        },
+        "status": "candidate"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-limit",
+        "subject_entity": "benefits",
+        "subject_id": "inpatient",
+        "source_document_ids": [
+          "demo-source"
+        ],
+        "locator": "合成主险条款第 1 条"
+      },
+      {
+        "id": "ev-exclusion",
+        "subject_entity": "facts",
+        "subject_id": "exclusion",
+        "source_document_ids": [
+          "demo-source"
+        ],
+        "locator": "合成主险条款第 2 条"
+      },
+      {
+        "id": "ev-hospital",
+        "subject_entity": "facts",
+        "subject_id": "hospital-rule",
+        "source_document_ids": [
+          "demo-source"
+        ],
+        "locator": "合成主险条款第 3 条"
+      }
+    ],
+    "rate_tables": [
+      {
+        "id": "main-table",
+        "contract_id": "main",
+        "document_id": "demo-source",
+        "rate_basis": "元/年",
+        "currency": "CNY"
+      },
+      {
+        "id": "outpatient-table",
+        "contract_id": "outpatient",
+        "document_id": "demo-source",
+        "rate_basis": "元/每千元保额，年交",
+        "currency": "CNY"
+      }
+    ],
+    "rate_rows": [
+      {
+        "id": "main-row",
+        "table_id": "main-table",
+        "cell_status": "value",
+        "amount_cny": "240",
+        "raw_amount": "240",
+        "age": 25,
+        "medical_insurance": "有医保",
+        "entry_status": "new",
+        "locator": "合成费率表第 1 个数据行"
+      },
+      {
+        "id": "r-row",
+        "table_id": "outpatient-table",
+        "cell_status": "value",
+        "amount_cny": "4",
+        "raw_amount": "4",
+        "age": 25,
+        "medical_insurance": "有医保",
+        "entry_status": "new",
+        "locator": "合成费率表第 2 个数据行"
+      },
+      {
+        "id": "r-blank",
+        "table_id": "outpatient-table",
+        "cell_status": "blank",
+        "amount_cny": null,
+        "raw_amount": "",
+        "age": 25,
+        "medical_insurance": "无医保",
+        "entry_status": "new",
+        "locator": "合成费率表第 3 个数据行"
+      }
+    ],
+    "plan_rates": [
+      {
+        "id": "main-binding",
+        "plan_component_id": "standard-main",
+        "table_id": "main-table",
+        "payment_frequency": "annual"
+      },
+      {
+        "id": "outpatient-binding",
+        "plan_component_id": "standard-outpatient",
+        "table_id": "outpatient-table",
+        "payment_frequency": "annual"
+      }
+    ]
+  }
+}
